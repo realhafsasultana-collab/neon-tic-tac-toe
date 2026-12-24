@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <h1>NEON TIC TAC TOE</h1>
+        <p>Choose your game mode!</p>
+
+        <div class="modes">
+            <button id="twoPlayer">Two Players</button>
+            <button id="computer">Play vs Computer</button>
+        </div>
+
+         <div class="scoreboard">
+    <div>X Wins: <span id="xScore">0</span></div>
+    <div>O Wins: <span id="oScore">0</span></div>
+    <div>Draws: <span id="drawScore">0</span></div>
+        </div>
+      
+        <div class="board" id="board">
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+        </div>
+
+        <h2 id="status">X's Turn</h2>
+
+        <button id="restart">Restart Game</button>
+
+    </div>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
