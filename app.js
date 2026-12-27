@@ -139,20 +139,109 @@ function checkWinner() {
 }
 
 // Computer move
+
+// Smart Computer AI using Minimax
+
 function computerMove() {
 
     if (gameOver) return;
 
-    const emptyCells = board
-        .map((value, index) => value === "" ? index : null)
-        .filter(index => index !== null);
+    let bestScore = -Infinity;
+    let bestMove = -1;
 
-    if (emptyCells.length === 0) return;
+    for (let i = 0; i < board.length; i++) {
 
-    const randomIndex =
-        emptyCells[Math.floor(Math.random() * emptyCells.length)];
+        if (board[i] === "") {
 
-    makeMove(randomIndex, "O");
+            board[i] = "O";
+
+            let score = minimax(board, 0, false);
+
+            board[i] = "";
+
+            if (score > bestScore) {
+                bestScore = score;
+                bestMove = i;
+            }
+        }
+    }
+
+    if (bestMove !== -1) {
+        makeMove(bestMove, "O");
+    }
+}
+
+// Minimax algorithm
+
+function minimax(newBoard, depth, isMaximizing) {
+
+    const winner = getWinner(newBoard);
+
+    if (winner === "O") return 10 - depth;
+    if (winner === "X") return depth - 10;
+
+    if (newBoard.every(cell => cell !== "")) return 0;
+
+    if (isMaximizing) {
+
+        let bestScore = -Infinity;
+
+        for (let i = 0; i < 9; i++) {
+
+            if (newBoard[i] === "") {
+
+                newBoard[i] = "O";
+
+                let score = minimax(newBoard, depth + 1, false);
+
+                newBoard[i] = "";
+
+                bestScore = Math.max(score, bestScore);
+            }
+        }
+
+        return bestScore;
+
+    } else {
+
+        let bestScore = Infinity;
+
+        for (let i = 0; i < 9; i++) {
+
+            if (newBoard[i] === "") {
+
+                newBoard[i] = "X";
+
+                let score = minimax(newBoard, depth + 1, true);
+
+                newBoard[i] = "";
+
+                bestScore = Math.min(score, bestScore);
+            }
+        }
+
+        return bestScore;
+    }
+}
+
+// Check winner for AI calculations
+
+function getWinner(testBoard) {
+
+    for (let combination of winningCombinations) {
+
+        const [a, b, c] = combination;
+
+        if (
+            testBoard[a] !== "" &&
+            testBoard[a] === testBoard[b] &&
+            testBoard[b] === testBoard[c]
+        ) {
+            return testBoard[a];
+        }
+    }
+
+    return null;
 }
 
 // Restart game
